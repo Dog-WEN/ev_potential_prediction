@@ -1,0 +1,30 @@
+data:
+  path: S1_model/data-acn/cleaned_data.csv
+
+model:
+  dt: 0.25
+  eta_ch: 0.95
+  eta_dis: 0.95
+  E_min_ratio: 0.15
+  E_max_ratio: 0.90
+  type_ii_ratio: 0.5  # Type II (V2G) 用户占比，0~1
+
+aggregation:
+  durations: [0.5, 1.0, 3.0]
+  target_day: random  # 'random' 随机连续两天，或 'YYYY-MM-DD' 指定起始日期
+
+visualization:
+  plot_dt: 0.05
+  dpi: 150
+  individual_ev:
+    enabled: true
+    n_type_i: 1
+    n_type_ii: 1
+    min_duration_hours: 6.0
+    seed: 42
+  station:
+    enabled: true
+
+output:
+  dir: S1_model/results
+  full_series: true  # 是否生成全时段聚合 CSV（S2 训练数据）

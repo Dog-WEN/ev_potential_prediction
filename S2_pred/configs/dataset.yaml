@@ -1,0 +1,51 @@
+paths:
+  input_csv: S1_model/results/default/full_aggregation.csv
+  output_dir: S2_pred/data
+  report_path: S2_pred/results/p1_dataset_report.md
+
+dataset:
+  dt_minutes: 15
+  slots_per_day: 96
+  forecast_steps: 96
+  history_windows_days: [7, 14]
+  sample_stride_days: 1
+  split_method: target_date_chronological
+  split_ratios:
+    train: 0.70
+    val: 0.15
+    test: 0.15
+  expected:
+    rows: 50784
+    days: 529
+    first_datetime: "2018-10-01 00:00:00"
+    last_datetime: "2020-03-12 23:45:00"
+    train_target_start: "2018-10-01"
+    train_target_end: "2019-10-05"
+    val_target_start: "2019-10-06"
+    val_target_end: "2019-12-23"
+    test_target_start: "2019-12-24"
+    test_target_end: "2020-03-12"
+
+columns:
+  datetime: datetime
+  day_type: day_type
+  state:
+    - baseline
+    - active_evs
+  targets:
+    - up_0.5
+    - down_0.5
+    - up_1.0
+    - down_1.0
+    - up_3.0
+    - down_3.0
+
+features:
+  day_type_values: [0, 1, 2, 3, 4, 5, 6, 7]
+  weekend_day_types: [0, 6]
+  special_day_type: 7
+  cyclic:
+    slot_period_steps: 96
+    month_period: 12
+  save_raw_values: true
+  include_train_scaler_stats: true
