@@ -8,3 +8,15 @@ venv/
 env/
 
 .ipynb_checkpoints/
+
+Agent/
+Dataset/
+Paper/
+history/
+scripts/
+
+Agent/
+Dataset/
+Paper/
+history/
+scripts/
